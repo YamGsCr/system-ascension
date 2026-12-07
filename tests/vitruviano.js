@@ -28,7 +28,7 @@ const ANTES = { xp: 81, architect: 18, flaneur: 6, aesthetic: 20, navigation: 19
       certs: SYS.CERTS.filter(c => c.way === 'vitruviano').length, sys: ['sys_prokopton','sys_kalokagathia'].every(id => SYS.E.ACHMAP[id] && SYS.E.ACHMAP[id].title)
     };
   });
-  ok(s.ways === 'architect,flaneur,aesthetic,navigation,vitruviano,founder,mind' && !s.ars, 'sete Ways, sem o Ars: ' + s.ways);
+  ok(s.ways === 'architect,flaneur,aesthetic,navigation,vitruviano,founder,manufatura,disegno,mind' && !s.ars, 'as sete Ways da v21, sem o Ars, mais Manufatura e Disegno da v22: ' + s.ways);
   ok(s.br === 'mat,har,phi,pol,lin', 'Vitruviano com os cinco domínios: ' + s.br);
   ok(s.mt === 7 && s.provas === '1111111', 'Mathematica: seis ranks e o Shadow, uma Prova em cada');
   ok(s.harmAll && s.piano, 'Harmonia guarda os 70 nós do Ars com os mesmos IDs e ganha o piano (M71 a M75)');

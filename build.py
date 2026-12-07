@@ -38,6 +38,7 @@ CHUNKS = [
     ('navigation', '26a_'),
     ('vitruviano', '27_'),
     ('founder', '28_'),
+    ('oficio', '28m_'),
     ('mind', '29_'),
     ('jogo', '30_'),
     ('motor', '40_'),
@@ -47,6 +48,7 @@ CHUNKS = [
     ('cidade', '70_'),
     ('garden', '80_'),
     ('opus', '84_'),
+    ('ganchos', '88_'),
     ('boot', '99_'),
 ]
 PAGE_LIMIT = 200000      # a página em si não pode voltar a engordar: o peso vai para os blocos
