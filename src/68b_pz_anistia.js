@@ -16,13 +16,17 @@
    a4 · pedido em 15/11, de 15/11 até 16/11 · a jornada começa em 16/11 · o período vai de 09/11 até o dia em que for aplicada
      - igual à a3 (faltas viram descanso, prendas saem, multa volta, Cidade do período limpa) e, aplicada até 15/11,
        a Zona fica em pausa até 15/11: o veredito de hoje não sai e o Chamado volta em 16/11.
-   O registro guarda cada anistia em S.pz.anistias; a marca de aplicada fica em S.flags (anistia, anistia2, anistia3, anistia4). */
+   a5 · pedido em 07/12, de 07/12 até 08/12 · o ciclo 2 da Rotina começa em 08/12 · o período vai de 16/11 até o dia em que for aplicada
+     - igual à a4: faltas viram descanso, prendas saem, multa volta, Cidade do período limpa e, aplicada em 07/12,
+       a Zona fica em pausa até 07/12: o veredito de hoje não sai e o Chamado volta em 08/12.
+   O registro guarda cada anistia em S.pz.anistias; a marca de aplicada fica em S.flags (anistia, anistia2 … anistia5). */
 (function(){
   var PEDIDOS = [
     {id: 'a1', flag: 'anistia', pedido: '2026-10-17', de: '', ate: '2026-10-31', motivo: 'foco total no sistema da loja'},
     {id: 'a2', flag: 'anistia2', pedido: '2026-10-21', de: '2026-10-21', ate: '2026-11-04', motivo: 'ocupado na hora do chamado', so: 'prendas'},
     {id: 'a3', flag: 'anistia3', pedido: '2026-11-09', de: '2026-11-09', ate: '2026-11-23', desde: '2026-10-22', motivo: 'fora de operação até agora', so: 'periodo'},
-    {id: 'a4', flag: 'anistia4', pedido: '2026-11-15', de: '2026-11-15', ate: '2026-11-16', desde: '2026-11-09', motivo: 'a jornada começa em 16/11, com a Zona zerada', so: 'periodo', fecha: '2026-11-15'}
+    {id: 'a4', flag: 'anistia4', pedido: '2026-11-15', de: '2026-11-15', ate: '2026-11-16', desde: '2026-11-09', motivo: 'a jornada começa em 16/11, com a Zona zerada', so: 'periodo', fecha: '2026-11-15'},
+    {id: 'a5', flag: 'anistia5', pedido: '2026-12-07', de: '2026-12-07', ate: '2026-12-08', desde: '2026-11-16', motivo: 'o recomeço: o ciclo 2 da Rotina começa em 08/12, com a Zona zerada', so: 'periodo', fecha: '2026-12-07'}
   ];
   function ped(id){ return PEDIDOS.filter(function(x){ return x.id === id; })[0] || PEDIDOS[0]; }
   function fmt(d){ return d.slice(8, 10) + '/' + d.slice(5, 7); }

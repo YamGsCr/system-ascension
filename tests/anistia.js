@@ -185,6 +185,31 @@ const st = p => p.evaluate(() => { const A = SYS.App, S = A.S, z = S.pz, m = doc
   ok(p.errs.length === 0, 'sem erro de JS ' + p.errs.slice(0, 2).join(' | '));
   await ctx.close();
 
+  sec('pedido de 07/12: Zona zerada desde 16/11 e sem veredito na véspera do ciclo 2');
+  ({ p, ctx } = await open(b, '2026-12-04T08:00:00', () => { window.__anistia = 1; }));
+  await prime(p, true);
+  await p.evaluate(() => {
+    const A = SYS.App, z = A.S.pz; z.on = true; z.since = '2026-11-16'; z.intro = 1; z.dias = [0, 1, 2, 3, 4, 5, 6];
+    z.log['2026-11-20'] = {v: 'miss', a: 0}; z.log['2026-12-04'] = {v: 'ok', a: 2}; z.tot.ok++;
+    z.log['2026-12-05'] = {v: 'miss', a: 0, p: 'pzY'}; z.tot.miss = (z.tot.miss || 0) + 2; z.seq = 0;
+    z.pens.push({id: 'pzY', k: 'treino', d: '2026-12-05', f: '2026-12-05', at: new Date().toISOString(), st: 'open', due: '2026-12-08'});
+    ['anistia', 'anistia2', 'anistia3', 'anistia4'].forEach(k => { A.S.flags[k] = '2026-11-15'; });
+    SYS.Store.asAuto(() => A.commit(['core'], {quiet: true}));
+  });
+  await at(p, '2026-12-07T15:50:00', 4000);
+  s = await st(p);
+  ok(s.modal === 'anistia' && s.mid === 'a5' && /ciclo 2 da Rotina começa em 08\/12/.test(s.txt) && /faltas? na Zona entre 16\/11 e 07\/12/.test(s.txt) && /prendas? sa/.test(s.txt) && /Sem veredito hoje/.test(s.txt), 'em 07/12 o pedido novo mostra as faltas desde 16/11, a prenda e o dia sem veredito');
+  await p.click('.modal [data-a="pzAnOk"]'); await run(p, 800);
+  s = await st(p);
+  r = await p.evaluate(() => { const A = SYS.App, E = SYS.E, S = A.S, z = S.pz; return { v20: z.log['2026-11-20'].v, v05: z.log['2026-12-05'].v, pausa: z.pause, hoje: E.pzArmed(S, '2026-12-07'), amanha: E.pzArmed(S, '2026-12-08'), flag: S.flags.anistia5 }; });
+  ok(r.v20 === 'rest' && r.v05 === 'rest' && s.open === 0 && !s.show, 'aplicado: as faltas de 20/11 e 05/12 viram descanso e a prenda sai');
+  ok(r.pausa === '2026-12-07' && !r.hoje && r.amanha && r.flag === '2026-12-07', 'a Zona descansa hoje e o Chamado volta em 08/12');
+  await at(p, '2026-12-07T21:00:00', 2500);
+  s = await st(p);
+  ok(s.open === 0 && !s.show && !(await p.evaluate(() => SYS.App.S.pz.log['2026-12-07'] && SYS.App.S.pz.log['2026-12-07'].v === 'miss')), 'à noite não sai veredito nem prenda');
+  ok(p.errs.length === 0, 'sem erro de JS ' + p.errs.slice(0, 2).join(' | '));
+  await ctx.close();
+
   sec('banca: o Examinador julga o pedido da tela');
   ({ p, ctx } = await open(b, '2026-10-21T08:00:00'));
   await prime(p, true);
