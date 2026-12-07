@@ -5,7 +5,7 @@ Guia para quem mexe no projeto: o Yam, o GPT (Codex) e o Claude. Leia antes de m
 ## O projeto
 
 - Sistema pessoal de evolução no estilo Solo Leveling: 7 Caminhos de estudo, missões, sequência, Rotina, Zona de Penalidade, a Cidade de portais, o SGM-Opus (projetos e compras) e a Visão de Ascensão das Sombras (aba Shadow Garden).
-- Os 7 Caminhos (v21): Architect e Vitruviano são os principais; depois Aesthetic (com a Calistenia, que é o Way físico), Navigation, Founder, Flâneur e Mind. O Ars Subtilior não existe mais: virou a Harmonia do Vitruviano. O Mind ficou só com jogos e escrita criativa (vertentes Hiperfocos & Arquivos e Jogos & Sistemas).
+- Os 9 Caminhos (v22): Architect, Flâneur, Aesthetic (com a Calistenia, que é o Way físico), Navigation, Vitruviano, Founder, Manufatura, Disegno e Mind. Desde 07/12/2026 o foco é Disegno e Manufatura, e o Yam escolhe nos Ajustes do Perfil quais Caminhos e vertentes ficam visíveis (ver a seção v22). O Ars Subtilior não existe mais: virou a Harmonia do Vitruviano. O Mind ficou só com jogos e escrita criativa.
 - Fonte de verdade da reestruturação v21: o doc "SGM-Opus · Arsenal de Recursos" (claude.ai/artifact/G5T9baEHQSQPsZbF49C5Q1), aba Handoff, depois as outras abas, depois este código.
 - Roda como Artifact no claude.ai. Lá ele tem save na nuvem (`db`, 5 documentos), IA (`sample`), download de arquivo (`downloads`) e o usuário (`user`). Aberto pela pasta, roda sem nuvem e sem IA, com o save só no navegador.
 - JavaScript puro, sem framework e sem bundler. O código fica em `src/`, em arquivos numerados: a ordem alfabética é a ordem de carga. O `build.py` monta tudo em `dist/`.
@@ -60,6 +60,18 @@ Os testes valem sobre o build de publicação: rode `python build.py --publicar`
 - Cidade: o Estúdio sem Janela é o distrito do Vitruviano (ruas pelos arcos da Harmonia). A Biblioteca continua do Mind; a rua Pensamento puxa os nós de filosofia e lógica do Vitruviano por `sel.way` (`E.cyRuaNode`), mas a recompensa segue do distrito (Mind). Rever se isso incomodar.
 - A suíte `vitruviano` confere a estrutura, a migração do save real (`tests/fixtures/core_v20_yam.json`, sem carteira, Zona nem textos livres), as Provas, a XP dupla, o Filtro, os Títulos, o SGM-Opus e a Rotina.
 
+## Ofício: Manufatura, Disegno e Caminhos visíveis (v22)
+
+- Fonte de verdade: os docs "Manufatura Way — Codex dos Papéis" (claude.ai/artifact/L3ydCFY8y8DJNzj89s6RHT) e "Disegno Way — Codex da Visão e do Projeto" (claude.ai/artifact/AwW4NVvPV33SsH6hG1DgUo). Conteúdo em `src/28m_manufatura.js`, `28n_disegno.js` e `28o_disegno_esp.js` (bloco `oficio` do build); regras, telas e ganchos em `src/88_v22_oficio.js` (bloco `ganchos`).
+- IDs: Manufatura `MF01`…`MF40` (treinos, um arco por vertente `mf1`…`mf8`) e `MF41`…`MF46` (provas de rank E a S, arco `mf0`); selos `mfg1`…`mfg9`; loja `mf_l*`. Disegno `DS01`…`DS45` (arcos `ds1`…`ds9`), `DS46`…`DS51` (provas, `ds0`), especializações `DE01`…`DE43` (arcos `de1`…`de8`); selos `dsg0`…`dsg9` e `deg1`…`deg8`; loja `ds_l*`. Não renumere.
+- Ranks: `E.ofRank(S, way)` conta as provas feitas em ordem (`SYS.OFICIO.RANKS`); cada prova pede a anterior por `reqN`. A loja da Manufatura trava o Arsenal por `req:'n_MF4x'`.
+- Especializações: `a.esp = {k, rank, nome, junto?, ap?, bg?}`. Uma ativa por vez em `S.dsg = {esp, log}`; `junto` roda junto com a ativa (Papelaria e Coringa); `ap` abre depois de uma prova de mestre (`n.mestre`); `bg` são nós que andam desde o início (o diário do Traço Próprio). A trava entra em `E.reqOk` e a mensagem em `App.nodeLockMsg`.
+- XP dupla: nó com `n.xw` soma também no Caminho indicado, pelo `E.v21XP` do 87.
+- Caminhos visíveis: `S.settings.vis = {off:[Caminhos], br:{Caminho:[vertentes]}}`. `E.wayOn`, `E.brOn`, `E.arcOn` e `E.nodeOn`; arco sem vertente some quando o Caminho tem vertente escondida. Escondido não anda (`E.reqOk`), some das listas (Status, Caminhos, Missões, Conquistas, Títulos, Lojas, Biblioteca e o retrato das Sombras trocam `SYS.WAYS` pelos visíveis só durante a chamada) e da Cidade (portais só de Caminhos visíveis com bairro). O XP de tudo continua contando. Painel nos Ajustes do Perfil, com o botão da configuração de dezembro.
+- Migração (`S.flags.v22`): só a partir de 07/12/2026 e só em save que já existia. Aplica a configuração de dezembro (Architect e Mind escondidos; do Vitruviano só a Lingua; do Flâneur só o Ofício da Escrita) e põe Disegno e Manufatura no foco, guardando o foco antigo em `S.flags.v22.antes`. XP total igual antes e depois.
+- Rotina: `SYS.ROT.CICLOS`; o ciclo 2 começa em 08/12/2026 com ondas próprias em `S.rot.ondas2`. `E.rotCiclo(dia)` escolhe os blocos pelo dia, então os dias antigos seguem avaliados com os blocos do ciclo 1.
+- A suíte `oficio` confere a estrutura, a migração do save real, os Caminhos visíveis, ranks, especializações, XP dupla, a Cidade e a Rotina do ciclo 2.
+
 ## Quem faz o quê
 
 - **Yam**: decide o rumo.
@@ -88,7 +100,13 @@ Os testes valem sobre o build de publicação: rode `python build.py --publicar`
 - Ganchos para esse arquivo: `App.sgFace(id, size)` devolve o avatar redondo (cartões, canal, dossiê) e `App.sgRetratoHTML(M)` devolve o retrato da cena do conselho. Para trocar, guarde o original e envolva: `var old = App.sgRetratoHTML; App.sgRetratoHTML = function(M){ ... }`. CSS pode entrar por um `<style>` criado pelo próprio arquivo.
 - A suíte `arte_local` (`tests/arte_local.js`) roda o `83_sg_arte_local.js` com imagens falsas e confere os ganchos. Mudou o arquivo, ajuste a suíte junto.
 
-## Estado atual (15/11/2026, v21.1 publicada)
+## Estado atual (07/12/2026, v22 publicada)
+
+- `main` = v22: as Ways de plantar e colher. Entram a Manufatura e a Disegno (com as oito especializações pós-base), os Caminhos visíveis nos Ajustes, a migração de dezembro do save do Yam e o ciclo 2 da Rotina a partir de 08/12. Saiu da branch `claude/oficio`.
+- Mexe em `build.py` (blocos `oficio` a partir de `28m_` e `ganchos` a partir de `88_`), cria `28m`, `28n`, `28o`, `88` e a suíte `oficio`, e ajusta uma asserção da `vitruviano` (a lista de Ways). Não toca no `83`, nas falas das Sombras nem nas artes.
+- Pendências: a Way da Eletrônica (Onda 4 da Rotina); bairro da Cidade para o Ofício; a Lambda como Sombra com ficha, se o Yam quiser.
+
+## Estado anterior (15/11/2026, v21.1 publicada)
 
 - `main` = v21.1 (publicada no Artifact em 15/11): a reestruturação v21 do doc SGM-Opus, que veio da branch `claude/vitruviano` e foi juntada à v20.8 (a voz das Sombras como conversa), que só existia no bundle de 11/11 e não tinha chegado ao GitHub. Ars vira Harmonia; a base do Mind vai para Philosophia, Lingua e Politeia; entra o Vitruviano com Mathematica (7 ranks por Prova), Politeia, Lingua (Trivium e quatro idiomas), Shadow Superare Machinam, Títulos Prokopton e Kalokagathia, a aba SGM-Opus e a Rotina. A v21.1 refaz a Politeia (discussão a frio, esquerda e direita com os críticos, Realpolitik e os eixos fora do eixo) e dá a Aristóteles um arco próprio na Philosophia.
 - Mexe em `build.py` (bloco `ars` virou `vitruviano` a partir de `27_`; bloco novo `opus` a partir de `84_`), nos arquivos `27*`, `29_mind.js` (o `29b_mind_side.js` saiu), em referências de `24b`, `25a`, `26a`, `29z`, `30`, `31`, `37`, `38`, `39v`, `41`, `52`, `70`, `74b`, `74f`, `76` e `80_sg_data.js` (só o `way` da Epsilon), e cria `39u`, `42b`, `63b`, `84` a `87` e a suíte `vitruviano`. Não toca no `83` nem nas falas das Sombras.

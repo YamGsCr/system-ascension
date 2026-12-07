@@ -74,3 +74,19 @@ Quando uma resposta em aberto for dada, ela entra aqui e no `CONF`.
 | Marcos de era | Os que o doc dá entram prontos; os da v0.1 são escritos na tela antes de fechar a era. |
 | Chefes | Medem, não passam: nota, data e condições, sem XP; simulados como Ommen Bannal. |
 
+## Escolhas da v22 (Ofício: Manufatura e Disegno)
+
+| Tema | Como ficou |
+|---|---|
+| Fonte | Docs "Manufatura Way — Codex dos Papéis" e "Disegno Way — Codex da Visão e do Projeto"; plano aprovado pelo Yam em 07/12/2026. |
+| Ways que ficam | Aesthetic (Físico), Manufatura, Disegno, a Lingua do Vitruviano (idiomas e gramática), o Ofício da Escrita do Flâneur, Navigation e Founder. Architect e Mind, e as outras vertentes do Vitruviano e do Flâneur, ficam escondidos nos Ajustes, com XP e progresso guardados. |
+| Eletrônica | Fica para quando o Codex dela existir. Na Rotina ela é a Onda 4, que não ativa sem a Way. |
+| Lambda | Não é uma das Sete no app (sem ficha nem voz). Onde o Codex diz Lambda (Linha & Forma, Coringa, ritmo), a banca é a Alpha. |
+| Botânica | A Eta ficou com o Engenho (a inventora); a Botânica foi para a Zeta, a observadora de campo. Igual no Codex. |
+| Disegno no app | Três vertentes: Visão (Ver, Guardar, Imaginar, Reproduzir), Projeto (Linha & Forma, Perspectiva, Técnico, Composição, Produto) e Especializações. Cada arco guarda a examinadora do Codex. |
+| Especializações | Uma ativa por vez (S.dsg). Abrem no rank C; a Papelaria no D e roda junto; o diário do Traço Próprio corre desde o início e a especialização abre no B; o Coringa abre depois da primeira prova de mestre e também roda junto, como tempero. |
+| Ranks | As provas E a S das duas Ways são chefes em ordem (reqN). A loja da Manufatura trava o Arsenal pelas provas. |
+| XP dupla | Nós com n.xw somam também no outro Caminho (capa, ícone, lettering, planificação e produto entre Disegno e Manufatura; custo e preço no Founder). |
+| Rotina | Ciclo 2 desde 08/12/2026: Onda 1 com Disegno, Manufatura, Corpus e japonês; escrita na Onda 2; inglês na 3; Eletrônica na 4; chinês na 5, depois do N4. Os dias do ciclo 1 seguem avaliados com os blocos daquele ciclo. |
+| Diárias | Traço e Bancada entram desligadas; as diárias ativas do Yam não mudaram. Ligam em Missões. |
+| Cidade | Sem bairro novo por enquanto: os portais nascem só de Caminhos visíveis que têm bairro, e rua de vertente escondida não puxa nó. |
